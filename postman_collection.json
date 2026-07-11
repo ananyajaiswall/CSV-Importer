@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "GrowEasy CSV Importer API",
+    "description": "AI-powered CSV import for the GrowEasy CRM. Set the {{baseUrl}} variable (default http://localhost:4000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] }
+      }
+    },
+    {
+      "name": "Import CSV file (multipart)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "samples/messy-leads.csv",
+              "description": "The CSV file to import (max 10 MB)."
+            }
+          ]
+        },
+        "url": { "raw": "{{baseUrl}}/api/import", "host": ["{{baseUrl}}"], "path": ["api", "import"] }
+      }
+    },
+    {
+      "name": "Import parsed rows (JSON)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fileName\": \"inline.csv\",\n  \"rows\": [\n    { \"Full Name\": \"Aarav Sharma\", \"Email\": \"aarav@example.com\", \"Phone\": \"+91 98765 43210\", \"Status\": \"Follow up\", \"Project\": \"Meridian Tower\" },\n    { \"Full Name\": \"No Contact\", \"Company\": \"Ghost Corp\" }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/import/rows",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "import", "rows"]
+        }
+      }
+    },
+    {
+      "name": "OpenAPI spec (JSON)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/docs.json",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "docs.json"]
+        }
+      }
+    }
+  ]
+}

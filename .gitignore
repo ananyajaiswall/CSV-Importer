@@ -1,0 +1,26 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Builds
+backend/dist
+frontend/.next
+frontend/out
+**/*.tsbuildinfo
+
+# Test artifacts
+**/coverage
+
+# Env
+.env
+.env*.local
+**/.env
+!**/.env.example
+
+# Logs & OS
+*.log
+.DS_Store
+
+# Editor
+.vscode
+.idea

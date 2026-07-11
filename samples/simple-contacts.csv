@@ -1,0 +1,5 @@
+name,email,mobile,company,city
+Ishaan Verma,ishaan@example.com,9900112233,Verma Group,Pune
+Ananya Rao,ananya@example.com,,Rao Ventures,Hyderabad
+Vivaan Gupta,,8877665544,Gupta & Sons,Delhi
+Empty Row,,,,

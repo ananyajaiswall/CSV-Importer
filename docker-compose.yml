@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: groweasy-backend
+    container_name: groweasy-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      # Default to the offline heuristic mapper so `docker compose up` works
+      # with no API key. Set LLM_PROVIDER=openai + OPENAI_API_KEY for real AI.
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      BATCH_SIZE: ${BATCH_SIZE:-25}
+      LLM_CONCURRENCY: ${LLM_CONCURRENCY:-4}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-30}
+      PRETTY_LOGS: ${PRETTY_LOGS:-false}
+    ports:
+      - '4000:4000'
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Baked into the client bundle at build time. Must be a URL the BROWSER
+        # can reach — hence localhost, not the internal service name.
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4000}
+    image: groweasy-frontend
+    container_name: groweasy-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - '3000:3000'
+    depends_on:
+      backend:
+        condition: service_healthy
